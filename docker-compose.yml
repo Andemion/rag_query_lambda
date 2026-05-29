@@ -1,0 +1,26 @@
+services:
+  rag-query-lambda:
+    build:
+      context: .
+      dockerfile: shared/Docker/Dockerfile_local
+    ports:
+      - ${PORT_EXPOSED}:${PORT_EXPOSED}
+    volumes:
+      - ./:/tmp/txt_output/
+    environment:
+      - APP_DIR=${APP_DIR}
+      - PORT_EXPOSED=${PORT_EXPOSED}
+      - AWS_SECRETMANAGER_NAME=${AWS_SECRETMANAGER_NAME}
+      - AWS_SECRETMANAGER_KEY=${AWS_SECRETMANAGER_KEY}
+      - AMAZON_REGION=${AMAZON_REGION}
+      - OPEN_SEARCH_AUTH=${OPEN_SEARCH_AUTH}
+      - OPEN_SEARCH_URL=${OPEN_SEARCH_URL}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_ORGANIZATION=${OPENAI_ORGANIZATION}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+#    networks:
+#      - connectors_network
+#networks:
+#  connectors_network:
+#    external: true
